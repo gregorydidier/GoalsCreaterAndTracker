@@ -1,6 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using GoalsCreaterAndTracker.Features.AddGoal;
+using CommunityToolkit.Mvvm.Input;
+using GoalsCreaterAndTracker.Core.Helpers;
+using GoalsCreaterAndTracker.Features.GoalForm;
 using GoalsCreaterAndTracker.Features.Dashboard;
+using GoalsCreaterAndTracker.Models;
 using GoalsCreaterAndTracker.Services;
 
 namespace GoalsCreaterAndTracker.Features.MainWindow
@@ -16,24 +19,38 @@ namespace GoalsCreaterAndTracker.Features.MainWindow
             goalService = new GoalService();
             CurrentViewModel = new DashboardViewModel(this);
             _ = goalService.LoadGoalsAsync();
+            NavigationHelper.MainViewModel = this;
         }
 
-        public void NavigateToNewGoal()
+        public void NavigateToGoalForm(Goal? goal = null)
         {
-            CurrentViewModel = new NewGoalViewModel(this);
+            CurrentViewModel = new GoalFormViewModel(this, goal);
         }
 
         // Navigate to Edit Goal View
 
+        [RelayCommand]
         public void NavigateToDashboard()
         {
             CurrentViewModel = new DashboardViewModel(this);
         }
 
         // Navigate to Completed Goals View
+        [RelayCommand]
+        public void NavigateToCompletedGoals()
+        {
+        }
 
         // Navigate to Metrics View
+        [RelayCommand]
+        public void NavigateToMetrics()
+        {
+        }
 
         // Navigate to Settings View
+        [RelayCommand]
+        public void NavigateToSettings()
+        {
+        }
     }
 }

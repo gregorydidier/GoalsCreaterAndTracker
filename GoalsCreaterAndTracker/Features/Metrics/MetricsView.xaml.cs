@@ -8,16 +8,17 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace GoalsCreaterAndTracker.Features.AddGoal
+namespace GoalsCreaterAndTracker.Features.Metrics
 {
     /// <summary>
-    /// Interaction logic for NewGoalView.xaml
+    /// Interaction logic for MetricsView.xaml
     /// </summary>
-    public partial class NewGoalView
+    public partial class MetricsView : UserControl
     {
-        public NewGoalView()
+        public MetricsView()
         {
             InitializeComponent();
         }

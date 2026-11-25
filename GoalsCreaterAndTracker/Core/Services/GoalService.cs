@@ -18,7 +18,8 @@ public class GoalService
             await db.Database.EnsureCreatedAsync(); // Creates tables if missing
 
             var savedGoals = await db.Goals
-                .Include(g => g.Steps)
+                .Include(g => g.Steps.OrderBy(s => s.StepNumber))
+                .OrderBy(g => g.DueDate)
                 .AsNoTracking()
                 .ToListAsync();
 
@@ -43,6 +44,35 @@ public class GoalService
 
         // Adding here automatically updates every ViewModel using GoalService.Goals
         Goals.Add(newGoal);
+    }
+
+    public async Task UpdateGoalAsync(Goal updatedGoal)
+    {
+        using var db = new AppDbContext();
+        db.Goals.Update(updatedGoal);
+        await db.SaveChangesAsync();
+        // Update the goal in the ObservableCollection
+        var existingGoal = Goals.FirstOrDefault(g => g.Id == updatedGoal.Id);
+        if (existingGoal != null)
+        {
+            var index = Goals.IndexOf(existingGoal);
+            Goals[index] = updatedGoal;
+        }
+    }
+
+    public async Task DeleteGoalAsync(Goal goalToDelete)
+    {
+        using var db = new AppDbContext();
+        db.Goals.Remove(goalToDelete);
+        await db.SaveChangesAsync();
+        // Remove from the ObservableCollection
+        Goals.Remove(goalToDelete);
+    }
+
+    public async Task CompleteGoalAsync(Goal goalToComplete)
+    {
+        goalToComplete.IsCompleted = true;
+        await UpdateGoalAsync(goalToComplete);
     }
 
     public Goal? GetGoalById(int id) => Goals.FirstOrDefault(g => g.Id == id);

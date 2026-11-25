@@ -9,13 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\EditGoal\" />
-    <Folder Include="Features\CompletedGoals\" />
-    <Folder Include="Features\Metrics\" />
-    <Folder Include="Features\Settings\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="EntityFramework" Version="6.5.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />

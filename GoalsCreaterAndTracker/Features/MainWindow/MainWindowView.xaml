@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GoalsCreaterAndTracker.Features.MainWindow"
         xmlns:dashboard="clr-namespace:GoalsCreaterAndTracker.Features.Dashboard"
-        xmlns:newgoal="clr-namespace:GoalsCreaterAndTracker.Features.AddGoal"
+        xmlns:goalform="clr-namespace:GoalsCreaterAndTracker.Features.GoalForm"
         mc:Ignorable="d"
         Title="Goals" Height="870" Width="1290">
 
@@ -14,8 +14,8 @@
             <dashboard:DashboardView />
         </DataTemplate>
 
-        <DataTemplate DataType="{x:Type newgoal:NewGoalViewModel}">
-            <newgoal:NewGoalView />
+        <DataTemplate DataType="{x:Type goalform:GoalFormViewModel}">
+            <goalform:GoalFormView />
         </DataTemplate>
     </Window.Resources>
 

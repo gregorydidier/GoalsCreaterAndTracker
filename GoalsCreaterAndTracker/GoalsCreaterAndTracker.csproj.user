@@ -2,7 +2,10 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
-    <Compile Update="Features\AddGoal\NewGoalView.xaml.cs">
+    <Compile Update="Features\CompletedGoals\CompleedGoalsView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Features\GoalForm\GoalFormView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Features\GoalView\GoalDetailedView.xaml.cs">
@@ -12,6 +15,12 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Features\MainWindow\MainWindowView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Features\Metrics\MetricsView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Features\Settings\SettingsView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Features\Steps\StepView.xaml.cs">

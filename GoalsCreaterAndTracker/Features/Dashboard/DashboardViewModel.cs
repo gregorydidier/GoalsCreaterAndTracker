@@ -11,7 +11,6 @@ namespace GoalsCreaterAndTracker.Features.Dashboard
 {
     public partial class DashboardViewModel : ObservableObject
     {
-        // 1. Make this a property ({ get; }) so WPF XAML can bind to it
         public ObservableCollection<GoalSummaryViewModel> GoalSummaries { get; } = new();
 
         [ObservableProperty]
@@ -27,10 +26,10 @@ namespace GoalsCreaterAndTracker.Features.Dashboard
         {
             _mainWindowViewModel = mainWindowViewModel;
 
-            // 2. Populate any goals already loaded (e.g., when navigating back from NewGoal)
+            // Populate any goals already loaded
             RefreshGoalSummaries();
 
-            // 3. Listen for async database loads or new goals added to GoalService.Goals
+            // Listen for async database loads or new goals added to GoalService.Goals
             Goals.CollectionChanged += OnGoalsCollectionChanged;
         }
 
@@ -62,7 +61,7 @@ namespace GoalsCreaterAndTracker.Features.Dashboard
         [RelayCommand]
         private void OpenNewGoalWindow()
         {
-            _mainWindowViewModel.NavigateToNewGoal();
+            _mainWindowViewModel.NavigateToGoalForm();
         }
     }
 }

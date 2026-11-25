@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GoalsCreaterAndTracker.Core.Services;
 using GoalsCreaterAndTracker.Models;
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,8 @@ namespace GoalsCreaterAndTracker.Features.Steps
 {
     public partial class StepViewModel : ObservableObject
     {
+        public Step Model { get; }
+
         [ObservableProperty]
         private string _description = string.Empty;
         [ObservableProperty]
@@ -16,15 +19,19 @@ namespace GoalsCreaterAndTracker.Features.Steps
 
         public StepViewModel(Step step)
         {
+            Model = step;
             _description = step.Description;
             _isCompleted = step.IsCompleted;
         }
 
         [RelayCommand]
-        private void ChangeCompletion()
+        private async Task ChangeCompletion(StepViewModel? stepVm)
         {
-            // Bubble up the change value to the goals arrya and update database
+            if (stepVm is null) return;
+            StepService stepService = new StepService();
+            Step step = stepVm.Model;
+            step.IsCompleted = !step.IsCompleted;
+            await stepService.ToggleStepCompletion(step);
         }
-
     }
 }
