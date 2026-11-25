@@ -44,39 +44,43 @@
             <TextBlock Text="Goal Details" Style="{StaticResource SectionHeaderStyle}"/>
 
             <TextBlock Text="Goal Title" Style="{StaticResource FieldLabelStyle}"/>
-            <TextBox x:Name="GoalNameTextBox" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
+            <TextBox x:Name="GoalNameTextBox" Text="{Binding GoalTitle, Mode=TwoWay}" Height="32" VerticalContentAlignment="Center" Padding="6,0"/>
 
             <TextBlock Text="Description" Style="{StaticResource FieldLabelStyle}"/>
-            <TextBox x:Name="GoalDescriptionTextBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Padding="6"/>
+            <TextBox x:Name="GoalDescriptionTextBox" Text="{Binding GoalDescription, Mode=TwoWay}" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Padding="6"/>
 
             <!-- Metadata Row (UniformGrid divides space equally) -->
             <UniformGrid Columns="2" Margin="0,10,0,0">
                 <StackPanel Margin="0,0,10,0">
                     <TextBlock Text="Priority" Style="{StaticResource FieldLabelStyle}"/>
-                    <ComboBox x:Name="GoalPriorityComboBox" Height="32" SelectedIndex="1">
-                        <ComboBoxItem Content="Low"/>
-                        <ComboBoxItem Content="Medium"/>
-                        <ComboBoxItem Content="High"/>
+                    <ComboBox x:Name="GoalPriorityComboBox" SelectedValue="{Binding GoalPriority, Mode=TwoWay}" Height="32" ItemsSource="{Binding Priorities}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
                     </ComboBox>
                 </StackPanel>
 
                 <StackPanel Margin="10,0,0,0">
                     <TextBlock Text="Category" Style="{StaticResource FieldLabelStyle}"/>
-                    <ComboBox x:Name="GoalCategoryComboBox" Height="32" SelectedIndex="0">
-                        <ComboBoxItem Content="Personal"/>
-                        <ComboBoxItem Content="Work"/>
-                        <ComboBoxItem Content="Health"/>
+                    <ComboBox x:Name="GoalCategoryComboBox" SelectedValue="{Binding GoalCategory, Mode=TwoWay}" Height="32" ItemsSource="{Binding Categories}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
                     </ComboBox>
                 </StackPanel>
 
                 <StackPanel Margin="0,10,10,0">
                     <TextBlock Text="Start Date" Style="{StaticResource FieldLabelStyle}"/>
-                    <DatePicker x:Name="GoalStartDatePicker" Height="32"/>
+                    <DatePicker x:Name="GoalStartDatePicker" SelectedDate="{Binding GoalStartDate, Mode=TwoWay}" Height="32"/>
                 </StackPanel>
 
                 <StackPanel Margin="10,10,0,0">
                     <TextBlock Text="Target End Date" Style="{StaticResource FieldLabelStyle}"/>
-                    <DatePicker x:Name="GoalEndDatePicker" Height="32"/>
+                    <DatePicker x:Name="GoalEndDatePicker" SelectedDate="{Binding GoalEndDate, Mode=TwoWay}" Height="32"/>
                 </StackPanel>
             </UniformGrid>
 
@@ -84,74 +88,96 @@
             <TextBlock Text="Goal Steps" Style="{StaticResource SectionHeaderStyle}"/>
 
             <Border BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="8">
-                <ScrollViewer MaxHeight="250" VerticalScrollBarVisibility="Auto">
-                    <ItemsControl x:Name="StepsItemsControl">
-                        <ItemsControl.ItemsSource>
-                            <CompositeCollection>
-                                <!-- Add Step -->
-                                <Button x:Name="AddStepButton" 
-                                    Content="+ Add Goal Step" 
-                                    Height="34" 
-                                    HorizontalAlignment="Stretch"
-                                    Margin="0,0,0,8"/>
+                <StackPanel>
+                    <!-- 1. Add Step Input Row (Moved outside ItemsControl) -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                                <!-- 2. Your collection of Goal Steps -->
-                                <CollectionContainer x:Name="StepsCollectionContainer"/>
-                            </CompositeCollection>
-                        </ItemsControl.ItemsSource>
+                        <TextBox x:Name="NewStepTextBox" 
+                     Grid.Column="0"
+                     Text="{Binding StepDescription, UpdateSourceTrigger=PropertyChanged}"
+                     Height="32" 
+                     VerticalContentAlignment="Center"
+                     Padding="8,0"
+                     Margin="0,0,8,0"/>
 
-                        <!-- Layout for each individual Goal Step -->
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Background="#F9F9F9" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,0,0,6">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <!-- Step Name stretches to fill space -->
-                                            <ColumnDefinition Width="*"/>
-                                            <!-- Action Buttons take only the space they need -->
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
+                        <Button x:Name="AddStepButton" 
+                    Grid.Column="1"
+                    Content="+ Add Step" 
+                    Command="{Binding AddStepCommand}"
+                    Height="32" 
+                    Padding="14,0"/>
+                    </Grid>
 
-                                        <!-- Goal Step Name -->
-                                        <TextBox Grid.Column="0" 
-                                             Text="{Binding StepName, UpdateSourceTrigger=PropertyChanged}" 
-                                             Height="30" 
-                                             VerticalContentAlignment="Center"
-                                             Padding="6,0"
-                                             Margin="0,0,8,0"/>
+                    <!-- 2. Scrollable List of GoalSteps -->
+                    <ScrollViewer MaxHeight="250" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="StepsItemsControl" ItemsSource="{Binding GoalSteps}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F9F9F9" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
 
-                                        <!-- Move Up Button -->
-                                        <Button Grid.Column="1" 
-                                            Content="↑" 
-                                            Width="30" 
-                                            Height="30" 
-                                            ToolTip="Move Up"
-                                            Margin="0,0,4,0"/>
+                                            <!-- Goal Step Name (Matches your StepName binding) -->
+                                            <TextBox Grid.Column="0" 
+                                         Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" 
+                                         Height="30" 
+                                         VerticalContentAlignment="Center"
+                                         Padding="6,0"
+                                         Margin="0,0,8,0"/>
 
-                                        <!-- Move Down Button -->
-                                        <Button Grid.Column="2" 
-                                            Content="↓" 
-                                            Width="30" 
-                                            Height="30" 
-                                            ToolTip="Move Down"
-                                            Margin="0,0,4,0"/>
+                                            <!-- Move Up Button -->
+                                            <Button Grid.Column="1" 
+                                        Content="↑" 
+                                        Command="{Binding DataContext.MoveStepUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Width="30" 
+                                        Height="30" 
+                                        ToolTip="Move Up"
+                                        Margin="0,0,4,0"/>
 
-                                        <!-- Delete Button -->
-                                        <Button Grid.Column="3" 
-                                            Content="✕" 
-                                            Width="30" 
-                                            Height="30" 
-                                            ToolTip="Delete Step"
-                                            Foreground="Crimson"/>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
+                                            <!-- Move Down Button -->
+                                            <Button Grid.Column="2" 
+                                        Content="↓" 
+                                        Command="{Binding DataContext.MoveStepDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Width="30" 
+                                        Height="30" 
+                                        ToolTip="Move Down"
+                                        Margin="0,0,4,0"/>
+
+                                            <!-- Delete Button -->
+                                            <Button Grid.Column="3" 
+                                        Content="✕" 
+                                        Command="{Binding DataContext.DeleteStepCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Width="30" 
+                                        Height="30" 
+                                        ToolTip="Delete Step"
+                                        Foreground="Crimson"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
             </Border>
+            <Button x:Name="SaveGoalButton" 
+                    Command="{Binding SaveGoalCommand}"
+                Content="Save Goal" 
+                Height="40" 
+                Padding="16,0" 
+                HorizontalAlignment="Right" 
+                Margin="0,20,0,0"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

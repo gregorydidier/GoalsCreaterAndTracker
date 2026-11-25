@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using GoalsCreaterAndTracker.Features.AddGoal;
 using GoalsCreaterAndTracker.Features.Dashboard;
+using GoalsCreaterAndTracker.Services;
 
 namespace GoalsCreaterAndTracker.Features.MainWindow
 {
@@ -8,10 +9,13 @@ namespace GoalsCreaterAndTracker.Features.MainWindow
     {
         [ObservableProperty]
         private ObservableObject _currentViewModel;
+        public readonly GoalService goalService;
 
         public MainWindowViewModel()
         {
+            goalService = new GoalService();
             CurrentViewModel = new DashboardViewModel(this);
+            _ = goalService.LoadGoalsAsync();
         }
 
         public void NavigateToNewGoal()
