@@ -147,34 +147,41 @@
                                          Margin="0,0,8,0"/>
 
                                             <!-- Move Up Button -->
-                                            <Button Grid.Column="1" 
-                                        Content="↑" 
-                                        Command="{Binding DataContext.MoveStepUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                        CommandParameter="{Binding}"
-                                        Width="30" 
-                                        Height="30" 
-                                        ToolTip="Move Up"
-                                        Margin="0,0,4,0"/>
+                                            <Button Grid.Column="1"
+                                                    Style="{StaticResource MaterialDesignIconButton}"
+                                                    Command="{Binding DataContext.MoveStepUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Width="30"
+                                                    Height="30"
+                                                    ToolTip="Move Up"
+                                                    Margin="0,0,2,0">
+                                                <materialDesign:PackIcon Kind="ArrowUp" Width="18" Height="18" />
+                                            </Button>
 
                                             <!-- Move Down Button -->
-                                            <Button Grid.Column="2" 
-                                        Content="↓" 
-                                        Command="{Binding DataContext.MoveStepDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                        CommandParameter="{Binding}"
-                                        Width="30" 
-                                        Height="30" 
-                                        ToolTip="Move Down"
-                                        Margin="0,0,4,0"/>
+                                            <Button Grid.Column="2"
+                                                    Style="{StaticResource MaterialDesignIconButton}"
+                                                    Command="{Binding DataContext.MoveStepDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Width="30"
+                                                    Height="30"
+                                                    ToolTip="Move Down"
+                                                    Margin="0,0,2,0">
+                                                <materialDesign:PackIcon Kind="ArrowDown" Width="18" Height="18" />
+                                            </Button>
 
                                             <!-- Delete Button -->
-                                            <Button Grid.Column="3" 
-                                        Content="✕" 
-                                        Command="{Binding DataContext.DeleteStepCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                        CommandParameter="{Binding}"
-                                        Width="30" 
-                                        Height="30" 
-                                        ToolTip="Delete Step"
-                                        Foreground="Crimson"/>
+                                            <Button Grid.Column="3"
+                                                    Style="{StaticResource MaterialDesignIconButton}"
+                                                    Command="{Binding DataContext.DeleteStepCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Width="30"
+                                                    Height="30"
+                                                    ToolTip="Delete Step"
+                                                    Foreground="Crimson">
+                                                <materialDesign:PackIcon Kind="DeleteOutline" Width="18" Height="18" />
+                                            </Button>
+
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

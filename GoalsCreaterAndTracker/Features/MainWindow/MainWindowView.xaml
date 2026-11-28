@@ -11,7 +11,7 @@
         xmlns:settings="clr-namespace:GoalsCreaterAndTracker.Features.Settings"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         mc:Ignorable="d"
-        Title="Goals" Height="870" Width="1290">
+        Title="Goals" Height="870" Width="1400">
 
     <Window.Resources>
         <DataTemplate DataType="{x:Type dashboard:DashboardViewModel}">
@@ -38,64 +38,67 @@
     <!-- Single root container for the Window -->
     <Grid>
         <Grid.ColumnDefinitions>
-            <!-- Column 0: Fixed-width navigation sidebar -->
-            <ColumnDefinition Width="80" />
-            <!-- Column 1: Main content area that fills the rest of the window -->
+            <!-- Widened to fit Icon + Full Label -->
+            <ColumnDefinition Width="190" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- Persistent Navigation Sidebar (Column 0) -->
         <Rectangle Grid.Column="0" Fill="{StaticResource PrimaryColor}" />
-        <StackPanel>
+        <StackPanel Grid.Column="0" Margin="0,12,0,0">
             <Button Command="{Binding NavigateToDashboardCommand}"
-            Style="{StaticResource MaterialDesignFlatButton}"
-            HorizontalContentAlignment="Left">
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Foreground="White"
+                Height="48"
+                HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <materialDesign:PackIcon Kind="ViewDashboardOutline"
-                                     Width="24"
-                                     Height="24"
-                                     Margin="0,0,12,0"/>
-                    <TextBlock Text="Dashboard"
-                       VerticalAlignment="Center"/>
+                                         Width="22" Height="22"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,12,0"/>
+                    <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
 
             <Button Command="{Binding NavigateToCompletedGoalsCommand}"
-            Style="{StaticResource MaterialDesignFlatButton}"
-            HorizontalContentAlignment="Left">
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Foreground="White"
+                Height="48"
+                HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <materialDesign:PackIcon Kind="CheckCircleOutline"
-                                     Width="24"
-                                     Height="24"
-                                     Margin="0,0,12,0"/>
-                    <TextBlock Text="Completed Goals"
-                       VerticalAlignment="Center"/>
+                                         Width="22" Height="22"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,12,0"/>
+                    <TextBlock Text="Completed Goals" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
 
             <Button Command="{Binding NavigateToMetricsCommand}"
-            Style="{StaticResource MaterialDesignFlatButton}"
-            HorizontalContentAlignment="Left">
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Foreground="White"
+                Height="48"
+                HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <materialDesign:PackIcon Kind="ChartLine"
-                                     Width="24"
-                                     Height="24"
-                                     Margin="0,0,12,0"/>
-                    <TextBlock Text="Metrics"
-                       VerticalAlignment="Center"/>
+                                         Width="22" Height="22"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,12,0"/>
+                    <TextBlock Text="Metrics" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
 
             <Button Command="{Binding NavigateToSettingsCommand}"
-            Style="{StaticResource MaterialDesignFlatButton}"
-            HorizontalContentAlignment="Left">
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Foreground="White"
+                Height="48"
+                HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <materialDesign:PackIcon Kind="CogOutline"
-                                     Width="24"
-                                     Height="24"
-                                     Margin="0,0,12,0"/>
-                    <TextBlock Text="Settings"
-                       VerticalAlignment="Center"/>
+                                         Width="22" Height="22"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,12,0"/>
+                    <TextBlock Text="Settings" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
         </StackPanel>
@@ -103,4 +106,5 @@
         <!-- Swappable Page Area (Column 1) -->
         <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" />
     </Grid>
+
 </Window>

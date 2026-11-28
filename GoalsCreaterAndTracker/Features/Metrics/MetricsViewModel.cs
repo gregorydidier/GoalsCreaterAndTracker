@@ -24,7 +24,6 @@ namespace GoalsCreaterAndTracker.Features.Metrics
 
         [ObservableProperty]
         private ObservableCollection<ISeries> _burnDownGoalsSeries = new();
-
         private readonly MainWindowViewModel _mainWindowViewModel;
 
         public List<Axis> WeeklyXAxes { get; }
