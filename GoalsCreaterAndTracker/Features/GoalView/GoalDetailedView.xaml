@@ -61,9 +61,29 @@
                 <ColumnDefinition Width="1*" />
                 <ColumnDefinition Width="1*" />
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="Complete Goal" Style="{StaticResource AddGoalButton}" Command="{Binding CompleteGoalCommand}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-            <Button Grid.Column="1" Content="Edit Goal" Style="{StaticResource AddGoalButton}" Command="{Binding UpdateGoalCommand}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <Button Grid.Column="2" Content="Delete Goal" Style="{StaticResource AddGoalButton}" Command="{Binding DeleteGoalCommand}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            <Button Grid.Column="0" 
+                Content="Complete Goal" 
+                Style="{StaticResource AddGoalButton}" 
+                Command="{Binding DataContext.CompleteGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                CommandParameter="{Binding}"
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Center"/>
+
+            <Button Grid.Column="1" 
+                Content="Edit Goal" 
+                Style="{StaticResource AddGoalButton}" 
+                Command="{Binding DataContext.UpdateGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                CommandParameter="{Binding}"
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Center"/>
+
+            <Button Grid.Column="2" 
+                Content="Delete Goal" 
+                Style="{StaticResource AddGoalButton}" 
+                Command="{Binding DataContext.DeleteGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                CommandParameter="{Binding}"
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Center"/>
         </Grid>
     </Grid>
 </UserControl>

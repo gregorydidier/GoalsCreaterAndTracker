@@ -26,16 +26,16 @@
                      ToolTip="Search completed goals"/>
 
             <ComboBox Width="160"
-                      Margin="10,0,0,0"
-                      Padding="8"
-                      SelectedValue="{Binding SortOrder}" Height="38">
-                <ComboBoxItem Content="Newest first"
-                              Tag="Newest"/>
-                <ComboBoxItem Content="Oldest first"
-                              Tag="Oldest"/>
-                <ComboBoxItem Content="Title"
-                              Tag="Title"/>
+                  Margin="10,0,0,0"
+                  Padding="8"
+                  Height="38"
+                  SelectedValue="{Binding OrderBy}"
+                  SelectedValuePath="Tag">
+                <ComboBoxItem Content="Newest first" Tag="Newest"/>
+                <ComboBoxItem Content="Oldest first" Tag="Oldest"/>
+                <ComboBoxItem Content="Title" Tag="Title"/>
             </ComboBox>
+
         </DockPanel>
 
         <!-- Completed goals -->

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              mc:Ignorable="d"
              d:DesignHeight="800" d:DesignWidth="800">
 
@@ -27,22 +28,29 @@
             <TextBlock Text="{Binding PageTitle}" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
 
             <!-- AI Creation Section -->
-            <TextBlock Text="Create with AI" Style="{StaticResource SectionHeaderStyle}" Visibility="{Binding IsCreateMode, Converter={StaticResource BoolToVisConverter}}"/>
             <StackPanel Visibility="{Binding IsCreateMode, Converter={StaticResource BoolToVisConverter}}">
                 <TextBlock Text="Create with AI" Style="{StaticResource SectionHeaderStyle}"/>
-                <TextBox x:Name="AiPromptTextBox" 
-             Height="80" 
-             TextWrapping="Wrap" 
-             AcceptsReturn="True"
-             VerticalContentAlignment="Top"
-             Padding="8"
-             Text="e.g. I want to learn Python and become comfortable building web applications within 3 months"/>
-                <Button x:Name="GenerateAiGoalButton"
-            Content="Generate Goal with AI"
-            Height="35"
-            Padding="16,0"
-            HorizontalAlignment="Right"
-            Margin="0,8,0,0"/>
+
+                <TextBox Text="{Binding AiPrompt, UpdateSourceTrigger=PropertyChanged}"
+                     materialDesign:HintAssist.Hint="e.g. I want to learn Python and become comfortable building web applications within 3 months"
+                     Height="80" 
+                     TextWrapping="Wrap" 
+                     AcceptsReturn="True"
+                     VerticalContentAlignment="Top"
+                     Padding="8"/>
+
+                <!-- Visual feedback while waiting on OpenAI -->
+                <ProgressBar IsIndeterminate="True"
+                 Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisConverter}}"
+                 Margin="0,6,0,0"/>
+
+                <Button Content="Generate Goal with AI"
+                    Command="{Binding GenerateAiGoalCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    Height="35"
+                    Padding="16,0"
+                    HorizontalAlignment="Right"
+                    Margin="0,8,0,0"/>
             </StackPanel>
             <!-- Goal Details Section -->
             <TextBlock Text="Goal Details" Style="{StaticResource SectionHeaderStyle}"/>

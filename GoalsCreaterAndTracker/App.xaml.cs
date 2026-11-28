@@ -1,4 +1,5 @@
 ﻿using GoalsCreaterAndTracker.Data;
+using Microsoft.EntityFrameworkCore;
 using System.Windows;
 
 namespace GoalsCreaterAndTracker
@@ -14,7 +15,7 @@ namespace GoalsCreaterAndTracker
 
             using (var db = new AppDbContext())
             {
-                db.Database.EnsureCreated();
+                db.Database.Migrate();
             }
         }
     }

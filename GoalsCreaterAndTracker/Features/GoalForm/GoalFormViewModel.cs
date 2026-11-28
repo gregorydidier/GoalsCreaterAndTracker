@@ -5,37 +5,62 @@ using GoalsCreaterAndTracker.Data;
 using GoalsCreaterAndTracker.Features.MainWindow;
 using GoalsCreaterAndTracker.Features.Steps;
 using GoalsCreaterAndTracker.Models;
+using GoalsCreaterAndTracker.Services; // Adjust namespace to match where OpenAiGoalService lives
+using Microsoft.Identity.Client;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
+using System.Windows;
 
 namespace GoalsCreaterAndTracker.Features.GoalForm
 {
     public partial class GoalFormViewModel : ObservableObject
     {
         private readonly MainWindowViewModel _mainWindowViewModel;
+        private readonly OpenAiGoalService _aiService = new();
+
         public IEnumerable<GoalPriority> Priorities { get; } = Enum.GetValues<GoalPriority>();
         public IEnumerable<GoalCategory> Categories { get; } = Enum.GetValues<GoalCategory>();
-        [ObservableProperty]
-        private string _pageTitle = "Create New Goal";
-        [ObservableProperty]
-        private bool _isCreateMode = true; // This can be used to toggle visibility of certain UI elements based on the mode
-        private readonly Goal? _existingGoal;
 
         [ObservableProperty]
+        private string _pageTitle = "Create New Goal";
+
+        [ObservableProperty]
+        private bool _isCreateMode = true;
+
+        private readonly Goal? _existingGoal;
+
+        // --- AI Creation Properties ---
+        [ObservableProperty]
+        private string _aiPrompt = string.Empty;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsNotBusy))]
+        private bool _isBusy;
+
+        public bool IsNotBusy => !IsBusy;
+
+        // --- Goal Form Properties ---
+        [ObservableProperty]
         private string _goalTitle = string.Empty;
+
         [ObservableProperty]
         private string _goalDescription = string.Empty;
+
         [ObservableProperty]
         private GoalPriority _goalPriority = GoalPriority.Medium;
+
         [ObservableProperty]
         private GoalCategory _goalCategory = GoalCategory.Personal;
+
         [ObservableProperty]
         private DateTime _goalStartDate = DateTime.Today;
+
         [ObservableProperty]
         private DateTime _goalEndDate = DateTime.Today;
+
         [ObservableProperty]
         private ObservableCollection<Step> _goalSteps = new ObservableCollection<Step>();
+
         [ObservableProperty]
         private string _stepDescription = string.Empty;
 
@@ -48,7 +73,6 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
 
             if (!IsCreateMode && _existingGoal != null)
             {
-                // Pre-populate your form properties from the existing goal
                 GoalTitle = _existingGoal.Title;
                 GoalDescription = _existingGoal.Description;
                 GoalPriority = _existingGoal.Priority;
@@ -59,9 +83,56 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             }
             else
             {
-                // Initialize defaults for a brand new goal
                 GoalStartDate = DateTime.Today;
                 GoalSteps = new ObservableCollection<Step>();
+            }
+        }
+
+        [RelayCommand]
+        private async Task GenerateAiGoalAsync()
+        {
+            if (string.IsNullOrWhiteSpace(AiPrompt))
+            {
+                MessageBox.Show("Please describe the goal you want to create first.",
+                                "Prompt Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            try
+            {
+                IsBusy = true;
+
+                Goal? generatedGoal = await _aiService.GenerateGoalAsync(AiPrompt);
+
+                if (generatedGoal != null)
+                {
+                    GoalTitle = generatedGoal.Title;
+                    GoalDescription = generatedGoal.Description;
+                    GoalPriority = generatedGoal.Priority;
+                    GoalCategory = generatedGoal.Category;
+                    GoalStartDate = DateTime.Today;
+                    GoalEndDate = generatedGoal.DueDate;
+
+                    GoalSteps.Clear();
+                    if (generatedGoal.Steps != null)
+                    {
+                        int stepNum = 1;
+                        foreach (var step in generatedGoal.Steps)
+                        {
+                            step.StepNumber = stepNum++;
+                            step.IsCompleted = false;
+                            GoalSteps.Add(step);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "AI Generation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            finally
+            {
+                IsBusy = false;
             }
         }
 
@@ -77,17 +148,14 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             if (string.IsNullOrWhiteSpace(StepDescription))
                 return;
 
-            // 1. Create the Step from the bound string
             var step = new Step
             {
-                Description = StepDescription.Trim(), // Replace 'Description' with your Step property name
+                StepNumber = GoalSteps.Count + 1,
+                Description = StepDescription.Trim(),
                 IsCompleted = false
             };
 
-            // 2. Add it to the goal's step list
             GoalSteps.Add(step);
-
-            // 3. Clear the input box automatically
             StepDescription = string.Empty;
         }
 
@@ -96,7 +164,6 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
         {
             if (!IsCreateMode && _existingGoal != null)
             {
-                // Update the existing goal
                 _existingGoal.Title = GoalTitle;
                 _existingGoal.Description = GoalDescription;
                 _existingGoal.Priority = GoalPriority;
@@ -112,7 +179,6 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             }
             else
             {
-                // Create a new goal
                 Goal newGoal = new Goal
                 {
                     Title = GoalTitle,
@@ -147,7 +213,7 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             if (step is null) return;
 
             int currentIndex = GoalSteps.IndexOf(step);
-            if (currentIndex <= 0) return; // Already at the top
+            if (currentIndex <= 0) return;
 
             int targetIndex = currentIndex - 1;
             Step stepAbove = GoalSteps[targetIndex];
@@ -155,7 +221,6 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             stepAbove.StepNumber++;
             step.StepNumber--;
 
-            //Visually swap positions in the ObservableCollection
             GoalSteps.Move(currentIndex, targetIndex);
         }
 
@@ -165,7 +230,7 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             if (step is null) return;
 
             int currentIndex = GoalSteps.IndexOf(step);
-            if (currentIndex < 0 || currentIndex >= GoalSteps.Count - 1) return; // Already at the bottom
+            if (currentIndex < 0 || currentIndex >= GoalSteps.Count - 1) return;
 
             int targetIndex = currentIndex + 1;
             Step stepBelow = GoalSteps[targetIndex];
@@ -173,9 +238,7 @@ namespace GoalsCreaterAndTracker.Features.GoalForm
             stepBelow.StepNumber--;
             step.StepNumber++;
 
-            // Visually swap positions in the ObservableCollection
             GoalSteps.Move(currentIndex, targetIndex);
         }
-
     }
 }

@@ -36,6 +36,31 @@ public class GoalService
         }
     }
 
+    public async Task<ObservableCollection<Goal>> LoadCompletedGoalsAsync()
+    {
+        try
+        {
+            using var db = new AppDbContext();
+            await db.Database.EnsureCreatedAsync();
+
+            var savedGoals = await db.Goals
+                .Include(g => g.Steps.OrderBy(s => s.StepNumber))
+                .Where(g => g.IsCompleted)
+                .OrderByDescending(g => g.DueDate)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return new ObservableCollection<Goal>(savedGoals);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"LOAD COMPLETED GOALS ERROR: {ex}");
+            System.Windows.MessageBox.Show(ex.Message, "Database Load Error");
+            return new ObservableCollection<Goal>();
+        }
+    }
+
+
     public async Task AddGoalAsync(Goal newGoal)
     {
         using var db = new AppDbContext();
@@ -175,7 +200,28 @@ public class GoalService
                 .ToListAsync();
 
             return new ObservableCollection<Goal>(searchResults);
-        }
+    }
+
+    public async Task<ObservableCollection<Goal>> SearchCompletedGoals(string searchText, string orderBy)
+    {
+        using var db = new AppDbContext();
+
+        var query = db.Goals
+            .Where(g => g.IsCompleted)
+            .Where(g => g.Title.Contains(searchText) || g.Description.Contains(searchText));
+
+        // Apply sorting dynamically while keeping strong types for SQL translation
+        query = orderBy switch
+        {
+            "Title" => query.OrderBy(g => g.Title),
+            "Newest" => query.OrderByDescending(g => g.DueDate),
+            "Oldest" => query.OrderBy(g => g.DueDate),
+            _ => query.OrderBy(g => g.DueDate)
+        };
+
+        var searchResults = await query.ToListAsync();
+        return new ObservableCollection<Goal>(searchResults);
+    }
 
     public Goal? GetGoalById(int id) => Goals.FirstOrDefault(g => g.Id == id);
 }

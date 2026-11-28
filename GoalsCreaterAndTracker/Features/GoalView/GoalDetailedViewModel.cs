@@ -50,25 +50,25 @@ namespace GoalsCreaterAndTracker.Features.GoalView
         }
 
         [RelayCommand]
-        private async Task CompleteGoal(Goal? goal)
+        private async Task CompleteGoal()
         {
-            if (goal is null) return;
+            if (_goal is null) return;
             GoalService goalService = new GoalService();
-            await goalService.CompleteGoalAsync(goal);
+            await goalService.CompleteGoalAsync(_goal);
         }
 
         [RelayCommand]
-        private async Task UpdateGoal(Goal? goal)
+        private async Task UpdateGoal()
         {
             NavigationHelper.MainViewModel?.NavigateToGoalForm(_goal);
         }
 
         [RelayCommand]
-        private async Task DeleteGoal(Goal? goal)
+        private async Task DeleteGoal()
         {
-            if (goal is null) return;
+            if (_goal is null) return;
             GoalService goalService = new GoalService();
-            await goalService.DeleteGoalAsync(goal);
+            await goalService.DeleteGoalAsync(_goal);
         }
     }
 }

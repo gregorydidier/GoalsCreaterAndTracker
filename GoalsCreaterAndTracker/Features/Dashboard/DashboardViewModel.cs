@@ -44,7 +44,7 @@ namespace GoalsCreaterAndTracker.Features.Dashboard
         private void RefreshGoalSummaries()
         {
             GoalSummaries.Clear();
-            foreach (var goal in Goals)
+            foreach (var goal in Goals.Where(g => !g.IsCompleted))
             {
                 GoalSummaries.Add(new GoalSummaryViewModel(goal));
             }

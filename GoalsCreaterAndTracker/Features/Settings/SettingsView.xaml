@@ -31,13 +31,18 @@
                                    Margin="0,0,0,5"/>
 
                         <PasswordBox x:Name="ApiKeyPasswordBox"
-                                     Padding="10"
-                                     />
+                                     Padding="10"/>
+
+                        <TextBlock Text="{Binding ApiKeyStatusText}"
+                                   Foreground="#4CAF50"
+                                   FontSize="12"
+                                   FontWeight="Medium"
+                                   Margin="0,5,0,0"/>
 
                         <TextBlock Text="Your API key is stored securely and used for AI goal generation."
                                    Foreground="Gray"
                                    FontSize="12"
-                                   Margin="0,5,0,15"/>
+                                   Margin="0,2,0,15"/>
 
                         <TextBlock Text="AI Model"
                                    FontWeight="SemiBold"
@@ -80,8 +85,9 @@
 
                 <Button Content="Save Settings"
                         Command="{Binding SaveSettingsCommand}"
+                        CommandParameter="{Binding ElementName=ApiKeyPasswordBox}"
                         HorizontalAlignment="Right"
-                        Padding="25,10"/>
+                        Padding="25,10" Height="41"/>
 
             </StackPanel>
         </ScrollViewer>
