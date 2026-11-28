@@ -2,9 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using GoalsCreaterAndTracker.Core.Services;
 using GoalsCreaterAndTracker.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GoalsCreaterAndTracker.Features.Steps
 {

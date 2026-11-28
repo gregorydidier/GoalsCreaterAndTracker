@@ -1,8 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using GoalsCreaterAndTracker.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GoalsCreaterAndTracker.Features.GoalView
 {

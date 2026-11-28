@@ -1,13 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using CommunityToolkit.Mvvm.Messaging;
 using GoalsCreaterAndTracker.Data;
 using GoalsCreaterAndTracker.Features.MainWindow;
-using GoalsCreaterAndTracker.Features.Steps;
 using GoalsCreaterAndTracker.Models;
 using GoalsCreaterAndTracker.Services; // Adjust namespace to match where OpenAiGoalService lives
-using Microsoft.Identity.Client;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows;
 

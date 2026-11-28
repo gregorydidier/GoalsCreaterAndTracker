@@ -2,10 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using GoalsCreaterAndTracker.Features.MainWindow;
 using GoalsCreaterAndTracker.Models;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
 
 namespace GoalsCreaterAndTracker.Features.CompletedGoals
 {

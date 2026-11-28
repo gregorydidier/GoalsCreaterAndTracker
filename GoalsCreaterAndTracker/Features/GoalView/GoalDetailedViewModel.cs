@@ -1,15 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GoalsCreaterAndTracker.Core.Helpers;
-using GoalsCreaterAndTracker.Core.Services;
-using GoalsCreaterAndTracker.Features.MainWindow;
 using GoalsCreaterAndTracker.Features.Steps;
 using GoalsCreaterAndTracker.Models;
 using GoalsCreaterAndTracker.Services;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
 
 namespace GoalsCreaterAndTracker.Features.GoalView
 {

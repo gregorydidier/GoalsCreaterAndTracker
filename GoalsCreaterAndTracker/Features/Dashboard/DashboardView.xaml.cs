@@ -1,5 +1,4 @@
-﻿using GoalsCreaterAndTracker.Features.MainWindow;
-using System.Windows;
+﻿using System.Windows;
 
 namespace GoalsCreaterAndTracker.Features.Dashboard
 {

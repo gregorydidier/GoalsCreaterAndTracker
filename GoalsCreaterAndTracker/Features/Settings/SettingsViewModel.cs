@@ -2,10 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using GoalsCreaterAndTracker.Data;
 using GoalsCreaterAndTracker.Features.MainWindow;
-using GoalsCreaterAndTracker.Models;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace GoalsCreaterAndTracker.Features.Settings
 {
