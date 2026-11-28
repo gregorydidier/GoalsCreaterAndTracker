@@ -19,6 +19,9 @@ namespace GoalsCreaterAndTracker.Features.Dashboard
         [ObservableProperty]
         private GoalDetailedViewModel? _selectedGoalDetails;
 
+        [ObservableProperty]
+        private string _searchText = string.Empty;
+
         public ObservableCollection<Goal> Goals => _mainWindowViewModel.goalService.Goals;
         private readonly MainWindowViewModel _mainWindowViewModel;
 
@@ -62,6 +65,17 @@ namespace GoalsCreaterAndTracker.Features.Dashboard
         private void OpenNewGoalWindow()
         {
             _mainWindowViewModel.NavigateToGoalForm();
+        }
+
+        [RelayCommand]
+        private async Task Search()
+        {
+            GoalSummaries.Clear();
+            ObservableCollection<Goal> searchResults = await _mainWindowViewModel.goalService.SearchGoals(SearchText);
+            foreach (var goal in searchResults)
+            {
+                GoalSummaries.Add(new GoalSummaryViewModel(goal));
+            }
         }
     }
 }

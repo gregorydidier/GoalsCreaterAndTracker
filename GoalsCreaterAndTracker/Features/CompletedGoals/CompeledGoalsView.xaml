@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="GoalsCreaterAndTracker.Features.CompletedGoals.CompletedGoalsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Text="Completed Goals"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="15"/>
+
+        <!-- Search and filters -->
+        <DockPanel Grid.Row="1" Margin="15,0,15,15">
+
+            <TextBox Width="250"
+                     Padding="10"
+                     HorizontalAlignment="Left"
+                     Text="{Binding SearchText,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     ToolTip="Search completed goals"/>
+
+            <ComboBox Width="160"
+                      Margin="10,0,0,0"
+                      Padding="8"
+                      SelectedValue="{Binding SortOrder}" Height="38">
+                <ComboBoxItem Content="Newest first"
+                              Tag="Newest"/>
+                <ComboBoxItem Content="Oldest first"
+                              Tag="Oldest"/>
+                <ComboBoxItem Content="Title"
+                              Tag="Title"/>
+            </ComboBox>
+        </DockPanel>
+
+        <!-- Completed goals -->
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto">
+
+            <ItemsControl ItemsSource="{Binding CompletedGoals}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="18"
+                                Margin="15,5"
+                                CornerRadius="8"
+                                Background="{DynamicResource MaterialDesignCardBackground}">
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="17"
+                                           FontWeight="SemiBold"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Completed"
+                                           Foreground="Green"
+                                           FontWeight="SemiBold"/>
+
+                                <TextBlock Grid.Row="1"
+                                           Grid.ColumnSpan="2"
+                                           Text="{Binding Description}"
+                                           TextWrapping="Wrap"
+                                           Foreground="Gray"
+                                           Margin="0,10,0,10"/>
+
+                                <DockPanel Grid.Row="2"
+                                           Grid.ColumnSpan="2">
+
+                                    <TextBlock Text="{Binding DueDate,
+                                        StringFormat='Due: {0:dd MMM yyyy}'}"
+                                               Foreground="Gray"/>
+
+                                    <TextBlock Text="{Binding Steps.Count,
+                                        StringFormat='Steps: {0}'}"
+                                               Foreground="Gray"
+                                               HorizontalAlignment="Right"/>
+                                </DockPanel>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

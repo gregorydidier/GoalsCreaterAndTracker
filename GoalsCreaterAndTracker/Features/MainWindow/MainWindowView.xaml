@@ -6,6 +6,10 @@
         xmlns:local="clr-namespace:GoalsCreaterAndTracker.Features.MainWindow"
         xmlns:dashboard="clr-namespace:GoalsCreaterAndTracker.Features.Dashboard"
         xmlns:goalform="clr-namespace:GoalsCreaterAndTracker.Features.GoalForm"
+        xmlns:completedgoals="clr-namespace:GoalsCreaterAndTracker.Features.CompletedGoals"
+        xmlns:metrics="clr-namespace:GoalsCreaterAndTracker.Features.Metrics"
+        xmlns:settings="clr-namespace:GoalsCreaterAndTracker.Features.Settings"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         mc:Ignorable="d"
         Title="Goals" Height="870" Width="1290">
 
@@ -16,6 +20,18 @@
 
         <DataTemplate DataType="{x:Type goalform:GoalFormViewModel}">
             <goalform:GoalFormView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type completedgoals:CompletedGoalsViewModel}">
+            <completedgoals:CompletedGoalsView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type metrics:MetricsViewModel}">
+            <metrics:MetricsView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type settings:SettingsViewModel}">
+            <settings:SettingsView />
         </DataTemplate>
     </Window.Resources>
 
@@ -30,15 +46,58 @@
 
         <!-- Persistent Navigation Sidebar (Column 0) -->
         <Rectangle Grid.Column="0" Fill="{StaticResource PrimaryColor}" />
-        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-            <Button Width="40" Height="40" Content="Dashboard" 
-                    Command="{Binding NavigateToDashboardCommand}" />
-            <Button Width="40" Height="40" Content="Completed Goals" 
-                    Command="{Binding NavigateToCompletedGoalsCommand}" />
-            <Button Width="40" Height="40" Content="Metrics" 
-                    Command="{Binding NavigateToMetricsCommand}" />
-            <Button Width="40" Height="40" Content="Settings" 
-                    Command="{Binding NavigateToSettingsCommand}" />
+        <StackPanel>
+            <Button Command="{Binding NavigateToDashboardCommand}"
+            Style="{StaticResource MaterialDesignFlatButton}"
+            HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="ViewDashboardOutline"
+                                     Width="24"
+                                     Height="24"
+                                     Margin="0,0,12,0"/>
+                    <TextBlock Text="Dashboard"
+                       VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Command="{Binding NavigateToCompletedGoalsCommand}"
+            Style="{StaticResource MaterialDesignFlatButton}"
+            HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="CheckCircleOutline"
+                                     Width="24"
+                                     Height="24"
+                                     Margin="0,0,12,0"/>
+                    <TextBlock Text="Completed Goals"
+                       VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Command="{Binding NavigateToMetricsCommand}"
+            Style="{StaticResource MaterialDesignFlatButton}"
+            HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="ChartLine"
+                                     Width="24"
+                                     Height="24"
+                                     Margin="0,0,12,0"/>
+                    <TextBlock Text="Metrics"
+                       VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Command="{Binding NavigateToSettingsCommand}"
+            Style="{StaticResource MaterialDesignFlatButton}"
+            HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="CogOutline"
+                                     Width="24"
+                                     Height="24"
+                                     Margin="0,0,12,0"/>
+                    <TextBlock Text="Settings"
+                       VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
 
         <!-- Swappable Page Area (Column 1) -->

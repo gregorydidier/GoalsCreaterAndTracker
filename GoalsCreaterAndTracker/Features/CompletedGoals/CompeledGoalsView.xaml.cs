@@ -16,9 +16,9 @@ namespace GoalsCreaterAndTracker.Features.CompletedGoals
     /// <summary>
     /// Interaction logic for CompleedGoalsView.xaml
     /// </summary>
-    public partial class CompleedGoalsView : UserControl
+    public partial class CompletedGoalsView : UserControl
     {
-        public CompleedGoalsView()
+        public CompletedGoalsView()
         {
             InitializeComponent();
         }

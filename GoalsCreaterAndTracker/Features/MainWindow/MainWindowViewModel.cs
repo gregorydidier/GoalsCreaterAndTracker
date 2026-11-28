@@ -5,6 +5,9 @@ using GoalsCreaterAndTracker.Features.GoalForm;
 using GoalsCreaterAndTracker.Features.Dashboard;
 using GoalsCreaterAndTracker.Models;
 using GoalsCreaterAndTracker.Services;
+using GoalsCreaterAndTracker.Features.CompletedGoals;
+using GoalsCreaterAndTracker.Features.Metrics;
+using GoalsCreaterAndTracker.Features.Settings;
 
 namespace GoalsCreaterAndTracker.Features.MainWindow
 {
@@ -39,18 +42,21 @@ namespace GoalsCreaterAndTracker.Features.MainWindow
         [RelayCommand]
         public void NavigateToCompletedGoals()
         {
+            CurrentViewModel = new CompletedGoalsViewModel(this);
         }
 
         // Navigate to Metrics View
         [RelayCommand]
         public void NavigateToMetrics()
         {
+            CurrentViewModel = new MetricsViewModel(this);
         }
 
         // Navigate to Settings View
         [RelayCommand]
         public void NavigateToSettings()
         {
+            CurrentViewModel = new SettingsViewModel(this);
         }
     }
 }
