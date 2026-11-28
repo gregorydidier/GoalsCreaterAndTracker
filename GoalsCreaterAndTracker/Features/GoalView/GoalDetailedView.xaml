@@ -3,49 +3,142 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:local="clr-namespace:GoalsCreaterAndTracker.Features.GoalView"
              xmlns:steps="clr-namespace:GoalsCreaterAndTracker.Features.Steps"
+             xmlns:models="clr-namespace:GoalsCreaterAndTracker.Models"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <!-- Populate ComboBox with all GoalState enum values -->
+        <ObjectDataProvider x:Key="GoalStatesEnum" 
+                            MethodName="GetValues" 
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="models:GoalState"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+
     <!--Goal Details-->
     <Grid Background="{StaticResource BackgroundColor}" Margin="20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="200" />
+            <RowDefinition Height="Auto" MinHeight="210" />
             <RowDefinition Height="1*" />
             <RowDefinition Height="60" />
         </Grid.RowDefinitions>
 
-        <Grid>
+        <Grid Grid.Row="0">
             <Grid.RowDefinitions>
-                <RowDefinition Height="60" />
-                <RowDefinition Height="1*" />
-                <RowDefinition Height="30" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="1*" MinHeight="80" />
+                <RowDefinition Height="40" />
             </Grid.RowDefinitions>
-            <Label Grid.Row="0" Content="{Binding Title}" Style="{StaticResource H1}" IsHitTestVisible="False"/>
-            <Border Grid.Row="0" BorderBrush="{StaticResource AccentColor}" BorderThickness="0,0,0,1" Margin="20,0">
-                <!--Goal Priority-->
-                <Label Content="{Binding Priority}" Style="{StaticResource TxtBoxLabel}" HorizontalAlignment="Right"/>
+
+            <!--Title & Priority Header-->
+            <Border Grid.Row="0" 
+                    BorderBrush="{StaticResource AccentColor}" 
+                    BorderThickness="0,0,0,1" 
+                    Padding="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--Wrapped Title-->
+                    <TextBlock Grid.Column="0" 
+                               Text="{Binding Title}" 
+                               TextWrapping="Wrap"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,16,0"
+                               IsHitTestVisible="False"/>
+
+                    <!--Goal Priority-->
+                    <Label Grid.Column="1" 
+                           Content="{Binding Priority}" 
+                           Style="{StaticResource TxtBoxLabel}" 
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+                </Grid>
             </Border>
 
             <!--Description-->
-            <ScrollViewer Grid.Row="1" BorderBrush="{StaticResource AccentColor}" BorderThickness="0,1,0,0" Margin="0 40">
-                <TextBlock Text="{Binding Description}" HorizontalAlignment="Left"/>
+            <ScrollViewer Grid.Row="1" 
+                          Margin="0,10" 
+                          MaxHeight="150"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <TextBlock Text="{Binding Description}" 
+                           TextWrapping="Wrap" 
+                           HorizontalAlignment="Left"/>
             </ScrollViewer>
 
-            <!--Due Date-->
-            <TextBlock Grid.Row="2" Text="{Binding DueDate}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            <!--Metadata Row: Due Date, Category, and Status Dropdown-->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!--Due Date-->
+                <TextBlock Grid.Column="0" 
+                           Text="{Binding DueDate, StringFormat='Due: {0:MM/dd/yyyy}'}" 
+                           HorizontalAlignment="Left" 
+                           VerticalAlignment="Center"
+                           Margin="0,0,20,0"/>
+
+                <!--Category-->
+                <TextBlock Grid.Column="1" 
+                           Text="{Binding Category, StringFormat='Category: {0}'}" 
+                           HorizontalAlignment="Left" 
+                           VerticalAlignment="Center"/>
+
+                <!--Status Dropdown-->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Status: " VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox ItemsSource="{Binding Source={StaticResource GoalStatesEnum}}"
+                              SelectedItem="{Binding Progress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              MinWidth="130"
+                              VerticalContentAlignment="Center"/>
+                </StackPanel>
+            </Grid>
         </Grid>
-        <Grid Grid.Row="1">
+
+        <!--Tasks Check List Section (Auto-hides when Steps is empty)-->
+        <Grid Grid.Row="1" Margin="0,10,0,0">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Steps.Count}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Steps}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
             <Grid.RowDefinitions>
-                <RowDefinition Height="60" />
-                <RowDefinition Height="1*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="Tasks Check List" IsHitTestVisible="False"/>
-            <ListView Grid.Row="2" 
-                Background="Transparent" 
-                Margin="0,20" 
-                HorizontalContentAlignment="Stretch"
-                ItemsSource="{Binding Steps}">
+
+            <TextBlock Grid.Row="0" 
+                       Text="Tasks Check List" 
+                       Margin="0,0,0,8"
+                       IsHitTestVisible="False"/>
+
+            <ListView Grid.Row="1" 
+                      Background="Transparent" 
+                      HorizontalContentAlignment="Stretch"
+                      ItemsSource="{Binding Steps}">
                 <ListView.ItemTemplate>
                     <DataTemplate DataType="{x:Type steps:StepViewModel}">
                         <steps:StepView />
@@ -62,28 +155,28 @@
                 <ColumnDefinition Width="1*" />
             </Grid.ColumnDefinitions>
             <Button Grid.Column="0" 
-                Content="Complete Goal" 
-                Style="{StaticResource AddGoalButton}" 
-                Command="{Binding DataContext.CompleteGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
-                CommandParameter="{Binding}"
-                HorizontalAlignment="Left" 
-                VerticalAlignment="Center"/>
+                    Content="Complete Goal" 
+                    Style="{StaticResource AddGoalButton}" 
+                    Command="{Binding DataContext.CompleteGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                    CommandParameter="{Binding}"
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Center"/>
 
             <Button Grid.Column="1" 
-                Content="Edit Goal" 
-                Style="{StaticResource AddGoalButton}" 
-                Command="{Binding DataContext.UpdateGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
-                CommandParameter="{Binding}"
-                HorizontalAlignment="Center" 
-                VerticalAlignment="Center"/>
+                    Content="Edit Goal" 
+                    Style="{StaticResource AddGoalButton}" 
+                    Command="{Binding DataContext.UpdateGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                    CommandParameter="{Binding}"
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Center"/>
 
             <Button Grid.Column="2" 
-                Content="Delete Goal" 
-                Style="{StaticResource AddGoalButton}" 
-                Command="{Binding DataContext.DeleteGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
-                CommandParameter="{Binding}"
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Center"/>
+                    Content="Delete Goal" 
+                    Style="{StaticResource AddGoalButton}" 
+                    Command="{Binding DataContext.DeleteGoalCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                    CommandParameter="{Binding}"
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Center"/>
         </Grid>
     </Grid>
 </UserControl>

@@ -65,5 +65,14 @@ namespace GoalsCreaterAndTracker.Features.GoalView
             GoalService goalService = new GoalService();
             await goalService.DeleteGoalAsync(_goal);
         }
+
+        partial void OnProgressChanged(GoalState value)
+        {
+            if (_goal is null || _goal.State == value) return;
+
+            _goal.State = value;
+            GoalService goalService = new GoalService();
+            _ = goalService.UpdateGoalAsync(_goal); // Replace with your actual save/update method
+        }
     }
 }
